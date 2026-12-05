@@ -1,11 +1,524 @@
-﻿<!DOCTYPE html>
-<html>
+
+<!DOCTYPE html>
+<html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>My Website</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Our Little Date ❤️</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: #fce4ec;
+    font-family: Georgia, serif;
+    color: #713b50;
+    overflow-x: hidden;
+}
+
+.heart {
+    position: fixed;
+    top: -20px;
+    color: #ed77a1;
+    font-size: 20px;
+    animation: fall 7s linear infinite;
+    pointer-events: none;
+}
+
+@keyframes fall {
+    to {
+        transform: translateY(110vh) rotate(360deg);
+    }
+}
+
+.container {
+    background: #fffdf7;
+    width: 90%;
+    max-width: 430px;
+    padding: 35px 25px;
+    border-radius: 20px;
+    text-align: center;
+    box-shadow: 0 8px 30px #d99bb266;
+    margin: 25px 0;
+}
+
+h1 {
+    font-size: 27px;
+    color: #b54b79;
+}
+
+p {
+    line-height: 1.6;
+}
+
+.emoji {
+    font-size: 65px;
+    margin: 10px;
+}
+
+button {
+    border: none;
+    border-radius: 30px;
+    padding: 13px 25px;
+    margin: 8px;
+    cursor: pointer;
+    font-size: 15px;
+    transition: 0.3s;
+}
+
+button:hover {
+    transform: scale(1.06);
+}
+
+.primary {
+    background: #d9578c;
+    color: white;
+}
+
+.secondary {
+    background: #f4c5d8;
+    color: #713b50;
+}
+
+input, select {
+    width: 100%;
+    padding: 13px;
+    margin: 10px 0 18px;
+    border: 1px solid #e5a6c0;
+    border-radius: 10px;
+    background: white;
+    color: #713b50;
+}
+
+label {
+    display: block;
+    text-align: left;
+    font-weight: bold;
+    margin-top: 12px;
+}
+
+.food-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+    margin-top: 20px;
+}
+
+.food {
+    border: 2px solid #f3d4df;
+    border-radius: 12px;
+    padding: 15px 5px;
+    cursor: pointer;
+    background: white;
+    font-size: 17px;
+}
+
+.food.selected {
+    border-color: #d9578c;
+    background: #ffe6ef;
+}
+
+.food span {
+    display: block;
+    font-size: 30px;
+    margin-bottom: 8px;
+}
+
+.hidden {
+    display: none;
+}
+
+.small {
+    font-size: 13px;
+    color: #a77c8d;
+}
+
+#message {
+    color: #d9578c;
+    font-weight: bold;
+}
+
+</style>
 </head>
+
 <body>
-    
+
+<div class="container">
+
+    <!-- PAGE 1: INVITATION -->
+    <section id="page1">
+
+        <div class="emoji">🐻</div>
+
+        <h1>🌸HEY darling Will you go on a date with me? 🌸</h1>
+
+        <p>
+            I have a very important question to ask you...
+            Would you make me the happiest person?
+        </p>
+
+        <button class="primary" onclick="yesAnswer()">
+            YES ❤️
+        </button>
+
+        <button class="secondary" id="noButton" onclick="noAnswer()">
+            NO 🙈
+        </button>
+
+        <p id="message"></p>
+
+    </section>
+
+
+    <!-- PAGE 2: YES REACTION -->
+    <section id="page2" class="hidden">
+
+        <div class="emoji">😍🍕</div>
+
+        <h1>WAIT YOU ACTUALLY SAID YES??</h1>
+
+        <p>
+            I was so ready for you to say no 😂❤️
+            Now let's plan our little date!
+        </p>
+
+        <button class="primary" onclick="nextPage(3)">
+            Okay, let's go! 💕
+        </button>
+
+    </section>
+
+
+    <!-- PAGE 3: DATE AND TIME -->
+    <section id="page3" class="hidden">
+
+        <div class="emoji">📅🐾</div>
+
+        <h1>So... when are you free?</h1>
+
+        <label for="date">Pick a Day 📆</label>
+        <input type="date" id="date">
+
+        <label for="time">What Time? ⏰</label>
+        <select id="time">
+            <option value="">Select a time...</option>
+            <option>10:00 AM</option>
+            <option>12:00 PM</option>
+            <option>2:00 PM</option>
+            <option>4:00 PM</option>
+            <option>6:00 PM</option>
+            <option>7:00 PM</option>
+        </select>
+
+        <button class="primary" onclick="saveDate()">
+            Set the date 💗
+        </button>
+
+    </section>
+
+
+    <!-- PAGE 4: FOOD SELECTION -->
+    <section id="page4" class="hidden">
+
+        <div class="emoji">🍽️</div>
+
+        <h1>What are we feeling?</h1>
+        <p>Pick your favourite food!</p>
+
+        <div class="food-grid">
+
+            <div class="food" onclick="chooseFood(this,'Pizza')">
+                <span>🍕</span>
+                Pizza
+            </div>
+
+            <div class="food" onclick="chooseFood(this,'Sushi')">
+                <span>🍣</span>
+                Sushi
+            </div>
+
+            <div class="food" onclick="chooseFood(this,'Burgers')">
+                <span>🍔</span>
+                Burgers
+            </div>
+
+            <div class="food" onclick="chooseFood(this,'Pasta')">
+                <span>🍝</span>
+                Pasta
+            </div>
+
+            <div class="food" onclick="chooseFood(this,'Tacos')">
+                <span>🌮</span>
+                Tacos
+            </div>
+
+            <div class="food" onclick="chooseFood(this,'Ramen')">
+                <span>🍜</span>
+                Ramen
+            </div>
+
+        </div>
+
+        <button class="primary" onclick="finishFood()">
+            Continue ❤️
+        </button>
+
+    </section>
+
+
+    <!-- PAGE 5: FINAL CONFIRMATION -->
+    <section id="page5" class="hidden">
+
+        <div class="emoji">💌</div>
+
+        <h1>One small fee...</h1>
+
+        <p>
+            To confirm your acceptance of this date,
+            please complete the following transaction.
+            Totally normal. Everyone does this 😂
+        </p>
+
+        <div style="
+            border:1px solid #e8b3c7;
+            padding:18px;
+            border-radius:12px;
+            margin:20px 0;
+        ">
+
+            <h3>Date Agreement™</h3>
+
+            <h2 style="color:#d9578c">
+                1 HUG 🤗
+            </h2>
+
+            <p class="small">
+                One-time fee • Non-refundable •
+                Absolutely worth it
+            </p>
+
+        </div>
+
+        <button class="primary" onclick="confirmDate()">
+            Pay 1 Hug & Confirm 💕
+        </button>
+
+        <p id="finalMessage"></p>
+
+    </section>
+
+
+    <!-- PAGE 6: SUCCESS -->
+    <section id="page6" class="hidden">
+
+        <div class="emoji">🥰💖</div>
+
+        <h1>IT'S A DATE!!!</h1>
+
+        <p id="summary"></p>
+
+        <h2>Can't wait to see you! ❤️</h2>
+
+        <p>
+            You just made someone very happy.
+            See you soon, my favourite person! 🌹
+        </p>
+
+        <div class="emoji">💑</div>
+
+        <button class="primary" onclick="restart()">
+            Start Again 🔄
+        </button>
+
+    </section>
+
+</div>
+
+
+<script>
+
+// DATE VARIABLES
+let selectedFood = "";
+let chosenDate = "";
+let chosenTime = "";
+
+
+// PAGE NAVIGATION
+function nextPage(pageNumber) {
+
+    for (let i = 1; i <= 6; i++) {
+        document.getElementById("page" + i)
+        .classList.add("hidden");
+    }
+
+    document.getElementById("page" + pageNumber)
+    .classList.remove("hidden");
+
+}
+
+
+// YES BUTTON
+function yesAnswer() {
+
+    nextPage(2);
+
+}
+
+
+// NO BUTTON
+let noCount = 0;
+
+function noAnswer() {
+
+    noCount++;
+
+    const messages = [
+        "Are you sure? 🥺",
+        "Please reconsider 😭",
+        "I even planned everything! 😂",
+        "That button is not working properly 🙈"
+    ];
+
+    document.getElementById("message").innerText =
+    messages[Math.min(noCount - 1, messages.length - 1)];
+
+}
+
+
+// SAVE DATE
+function saveDate() {
+
+    chosenDate = document.getElementById("date").value;
+    chosenTime = document.getElementById("time").value;
+
+    if (!chosenDate || !chosenTime) {
+        alert("Please choose a date and time ❤️");
+        return;
+    }
+
+    const today = new Date();
+    today.setHours(0,0,0,0);
+
+    const selected = new Date(chosenDate + "T00:00:00");
+
+    if (selected < today) {
+        alert("Please choose a future date!");
+        return;
+    }
+
+    nextPage(4);
+
+}
+
+
+// FOOD SELECTION
+function chooseFood(element, food) {
+
+    document.querySelectorAll(".food").forEach(item => {
+        item.classList.remove("selected");
+    });
+
+    element.classList.add("selected");
+
+    selectedFood = food;
+
+}
+
+
+// CONTINUE
+function finishFood() {
+
+    if (selectedFood === "") {
+        alert("Choose what you want to eat first! 🍕");
+        return;
+    }
+
+    nextPage(5);
+
+}
+
+
+// FINAL CONFIRMATION
+function confirmDate() {
+
+    document.getElementById("finalMessage").innerText =
+    "Transaction successful! One hug received 😂❤️";
+
+    setTimeout(() => {
+
+        document.getElementById("summary").innerHTML =
+        "Our date is scheduled for <b>" +
+        chosenDate +
+        "</b> at <b>" +
+        chosenTime +
+        "</b>.<br><br>Food choice: <b>" +
+        selectedFood +
+        "</b> 🍽️";
+
+        nextPage(6);
+
+    }, 1800);
+
+}
+
+
+// RESTART
+function restart() {
+
+    selectedFood = "";
+    chosenDate = "";
+    chosenTime = "";
+    noCount = 0;
+
+    document.getElementById("date").value = "";
+    document.getElementById("time").value = "";
+    document.getElementById("message").innerText = "";
+    document.getElementById("finalMessage").innerText = "";
+
+    document.querySelectorAll(".food").forEach(item => {
+        item.classList.remove("selected");
+    });
+
+    nextPage(1);
+
+}
+
+
+// FALLING HEARTS
+function createHeart() {
+
+    const heart = document.createElement("div");
+
+    heart.className = "heart";
+    heart.innerHTML = "♥";
+
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.animationDuration = (4 + Math.random() * 5) + "s";
+    heart.style.opacity = Math.random();
+
+    document.body.appendChild(heart);
+
+    setTimeout(() => {
+        heart.remove();
+    }, 9000);
+
+}
+
+setInterval(createHeart, 500);
+
+
+// PREVENT PAST DATES
+document.getElementById("date").min =
+new Date().toISOString().split("T")[0];
+
+</script>
+
 </body>
 </html>
